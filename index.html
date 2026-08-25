@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>VIP Access Only 🤡</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #ff0055;
+      --secondary: #7928ca;
+      --accent: #ffd166;
+      --glass-bg: rgba(255, 255, 255, 0.12);
+      --glass-border: rgba(255, 255, 255, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #2b0938, #050508 85%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #stars-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 1. MANDATORY NAME GATE */
+    #name-gate {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, #2b0938 0%, #080314 100%);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.5s ease;
+    }
+
+    .gate-input {
+      width: 100%;
+      max-width: 280px;
+      padding: 14px 20px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 209, 102, 0.5);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    .gate-input::placeholder { color: rgba(255, 255, 255, 0.6); }
+
+    /* 2. OPENING ENVELOPE SCREEN */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, #2b0938 0%, #080314 100%);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      padding: 20px;
+    }
+
+    .envelope-box {
+      width: 280px;
+      height: 190px;
+      background: linear-gradient(135deg, #ff0055, #7928ca);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 15px 40px rgba(255, 0, 85, 0.4);
+      animation: gentlePulse 2s infinite ease-in-out;
+    }
+
+    .seal-btn {
+      width: 65px;
+      height: 65px;
+      background: #ffd166;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      border: 2px solid #fff;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 30px 16px 40px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.9rem;
+      color: #ffd166;
+      text-shadow: 0 0 20px rgba(255, 209, 102, 0.6);
+    }
+
+    h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: #ff758f;
+    }
+
+    /* RUNAWAY ARENA */
+    .apology-box {
+      border: 1.5px solid rgba(255, 0, 85, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-arena {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 20px;
+      position: relative;
+      min-height: 70px;
+    }
+
+    .btn-yes {
+      background: linear-gradient(45deg, #06d6a0, #118ab2);
+      color: #ffffff;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(6, 214, 160, 0.5);
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 2;
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffd6df;
+      padding: 12px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+
+    /* SCRATCH CARD */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      height: 140px;
+      margin: 16px auto 0;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2b0938, #590d22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #fff0f3;
+      line-height: 1.5;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    /* COUPONS */
+    .coupon-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px dashed rgba(255, 117, 143, 0.6);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .coupon-title { font-size: 0.95rem; font-weight: 600; color: #fff; }
+    .coupon-desc { font-size: 0.75rem; opacity: 0.75; }
+
+    .claim-btn {
+      background: linear-gradient(45deg, #ff0055, #ff758f);
+      border: none;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .claim-btn.redeemed {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffd166;
+    }
+
+    /* METER */
+    .meter-container {
+      width: 100%;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      margin: 14px 0 8px;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 15%;
+      background: linear-gradient(90deg, #ffd166, #ff0055);
+      transition: width 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Star Background -->
+  <canvas id="stars-container"></canvas>
+
+  <!-- 1. MANDATORY NAME GATE -->
+  <div id="name-gate">
+    <div style="font-size: 3rem; margin-bottom: 10px;">🕵️‍♂️</div>
+    <h2 style="color:#ffd166; font-size: 2.5rem; margin-bottom: 6px;">Identify Yourself!</h2>
+    <p style="color:#ffccd5; font-size: 0.85rem; margin-bottom: 20px; opacity: 0.9;">Enter your real name to see what’s inside 👇</p>
+    
+    <input type="text" id="visitorNameInput" class="gate-input" placeholder="Type your name here..." />
+    
+    <button class="btn-yes" style="width: 100%; max-width: 280px;" onclick="unlockGate()">
+      Unlock Secret 🔓
+    </button>
+  </div>
+
+  <!-- 2. OPENING ENVELOPE -->
+  <div id="envelope-screen" style="display: none;">
+    <h2 id="envelopeTitle" style="color: #ffd166; margin-bottom: 20px; font-size: 2.5rem;">Confidential 🤫</h2>
+    <div class="envelope-box" onclick="openEnvelope()">
+      <div class="seal-btn">🤡</div>
+    </div>
+    <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 18px;">Tap to open your roast card</p>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+
+    <!-- HERO INTRO -->
+    <div class="glass-card">
+      <h1 id="heroTitle">Look Who Showed Up! 🤡</h1>
+      <p id="heroSubtitle" style="font-size: 0.95rem; opacity: 0.85; margin-top: 4px;">Welcome to your personalized VIP roast dossier.</p>
+    </div>
+
+    <!-- 3. RUNAWAY DUMB TEST -->
+    <div class="glass-card apology-box">
+      <span style="font-size: 0.75rem; background: rgba(255, 0, 85, 0.3); padding: 4px 12px; border-radius: 20px; border: 1px solid #ff758f;">Scientific IQ Test 🧠</span>
+      <h2 style="margin-top: 10px;">Quick Question...</h2>
+      <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.9; margin-top: 8px;">
+        Are you officially the most chaotic and dumb friend in the group?
+      </p>
+
+      <div class="btn-arena" id="arena">
+        <button class="btn-yes" id="btnYes" onclick="handleForgive()">100% Yes 😂</button>
+        <button class="btn-no" id="btnNo" onmouseover="dodgeNo()" onclick="dodgeNo()">No way 🙄</button>
+      </div>
+      <div id="forgiveSuccess" style="display:none; font-size: 0.95rem; color: #a8ffb2; margin-top: 15px; font-weight: 600;">
+        Honesty is the best policy! Self-awareness: 10/10 🏆
+      </div>
+    </div>
+
+    <!-- 4. SCRATCH CARD -->
+    <div class="glass-card">
+      <h2>Scratch for Your Secret Roast 🪄</h2>
+      <p style="font-size: 0.8rem; opacity: 0.8;">Swipe your finger across the card below!</p>
+      
+      <div class="scratch-wrapper">
+        <div class="scratch-secret">
+          <p style="font-weight: 600; font-size: 1.05rem;">You actually fell for this? 🤣</p>
+          <p style="font-size: 0.8rem; margin-top: 4px; opacity: 0.85;">Just kidding, you're awesome. Don't ever change your crazy brain! 🍕</p>
+        </div>
+        <canvas id="scratchCanvas" width="320" height="140"></canvas>
+      </div>
+    </div>
+
+    <!-- 5. DRAMA METER -->
+    <div class="glass-card">
+      <h3 style="font-size: 1.15rem; color: #ffd166; font-weight: 600;">Drama Queen Detector 👑</h3>
+      <div class="meter-container">
+        <div class="meter-fill" id="meterFill"></div>
+      </div>
+      <div id="meterText" style="font-size: 0.85rem; color: #ffccd5;">Drama Level: 15%</div>
+      <button class="btn-yes" style="margin-top: 12px; width: 100%;" onclick="boostDrama()">Tap to Detect Drama 📈</button>
+    </div>
+
+    <!-- 6. VIP COUPONS -->
+    <div class="glass-card">
+      <h2>Redeemable Prank Passes 🎟️</h2>
+      <p style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 14px;">One-time use only. Redeem if you dare!</p>
+
+      <div class="coupon-item">
+        <div>
+          <div class="coupon-title">Free Chai / Coffee ☕</div>
+          <div class="coupon-desc">You pay, I drink. Great deal!</div>
+        </div>
+        <button class="claim-btn" onclick="redeemCoupon(this, 'Free Chai Scam ☕')">Claim</button>
+      </div>
+
+      <div class="coupon-item">
+        <div>
+          <div class="coupon-title">Excused from Being Late ⏰</div>
+          <div class="coupon-desc">Next time you are 30 mins late, no scolding.</div>
+        </div>
+        <button class="claim-btn" onclick="redeemCoupon(this, 'Late Excuse Pass ⏰')">Claim</button>
+      </div>
+
+      <div class="coupon-item">
+        <div>
+          <div class="coupon-title">You're Right (For 5 Mins) 👑</div>
+          <div class="coupon-desc">I will pretend to agree with your dumb logic.</div>
+        </div>
+        <button class="claim-btn" onclick="redeemCoupon(this, '5-Min Genius Pass 👑')">Claim</button>
+      </div>
+    </div>
+
+    <!-- 7. FUNNY FACTS -->
+    <div class="glass-card">
+      <h2>Facts About You 🧐</h2>
+      <div id="reasonBox" style="min-height: 70px; display: flex; align-items: center; justify-content: center; font-style: italic; color: #fff0f3; padding: 10px;">
+        "Takes 3 business days to reply to a simple text."
+      </div>
+      <button class="claim-btn" style="width: 100%; padding: 12px; font-size: 0.95rem; margin-top: 8px;" onclick="nextReason()">Tap for Another Fact 🎯</button>
+    </div>
+
+  </div>
+
+  <script>
+    // --- TELEGRAM CONFIG ---
+    const BOT_TOKEN = "8603592014:AAFRkKWNJqn9gvGcIwLJairxn5KS_07eEyU";
+    const CHAT_ID = "1272968585";
+
+    let identifiedUser = "Anonymous";
+
+    async function notifyMe(message) {
+      const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: message,
+          }),
+        });
+        const result = await response.json();
+        if (!result.ok) {
+          console.error("Telegram API Error:", result.description);
+        }
+      } catch (err) {
+        console.error("Telegram Dispatch Failure:", err);
+      }
+    }
+
+    // --- FULL DEVICE & ENVIRONMENT TELEMETRY COLLECTOR ---
+    async function collectAllTelemetry(visitorName) {
+      const ua = navigator.userAgent;
+      
+      // 1. Operating System & Device
+      let os = "Unknown Device";
+      if (/iPhone|iPad|iPod/i.test(ua)) os = "📱 Apple iOS (iPhone/iPad)";
+      else if (/Android/i.test(ua)) os = "📱 Android Smartphone";
+      else if (/Windows/i.test(ua)) os = "💻 Windows PC";
+      else if (/Macintosh/i.test(ua)) os = "💻 macOS (Apple Mac)";
+      else if (/Linux/i.test(ua)) os = "💻 Linux System";
+
+      // 2. Browser Engine / In-App Browser
+      let browser = "Browser";
+      if (/WhatsApp/i.test(ua)) browser = "WhatsApp In-App Browser";
+      else if (/Instagram/i.test(ua)) browser = "Instagram In-App Browser";
+      else if (/Chrome/i.test(ua) && !/Edge|OPR/i.test(ua)) browser = "Google Chrome";
+      else if (/Safari/i.test(ua) && !/Chrome/i.test(ua)) browser = "Apple Safari";
+      else if (/Firefox/i.test(ua)) browser = "Mozilla Firefox";
+      else if (/Edg/i.test(ua)) browser = "Microsoft Edge";
+
+      // 3. Screen & Display Metrics
+      const screenRes = `${window.screen.width}x${window.screen.height}`;
+      const colorDepth = `${window.screen.colorDepth}-bit`;
+      const pixelRatio = window.devicePixelRatio || 1;
+      const orientation = window.screen.orientation ? window.screen.orientation.type : (window.innerWidth > window.innerHeight ? "Landscape" : "Portrait");
+
+      // 4. Hardware Specs
+      const cpuCores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} Cores` : 'N/A';
+      const deviceRAM = navigator.deviceMemory ? `~${navigator.deviceMemory} GB` : 'N/A';
+
+      // 5. Battery Diagnostics
+      let batteryStatus = "Unavailable";
+      if (navigator.getBattery) {
+        try {
+          const b = await navigator.getBattery();
+          const pct = Math.round(b.level * 100);
+          batteryStatus = `${pct}% ${b.charging ? '(⚡ Charging)' : '(🔋 Battery)'}`;
+        } catch (e) {}
+      }
+
+      // 6. Network Quality Signals
+      let networkInfo = "N/A";
+      if (navigator.connection) {
+        const conn = navigator.connection;
+        const type = conn.effectiveType ? conn.effectiveType.toUpperCase() : 'Unknown';
+        const downlink = conn.downlink ? `${conn.downlink} Mbps` : '';
+        const rtt = conn.rtt ? `${conn.rtt}ms latency` : '';
+        networkInfo = `${type} ${downlink ? `(${downlink}, ${rtt})` : ''}`.trim();
+      }
+
+      // 7. System Environment
+      const language = navigator.language || navigator.userLanguage || 'Unknown';
+      const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown';
+      const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? '🌙 Dark Mode' : '☀️ Light Mode';
+      const timeString = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+
+      // 8. IP & Geolocation Fetch
+      let city = 'Unknown City';
+      let region = '';
+      let country = '';
+      let isp = 'Unknown Carrier';
+      let ip = 'Hidden';
+
+      try {
+        const res = await fetch('https://ipwho.is/');
+        const data = await res.json();
+        if (data.success !== false) {
+          city = data.city || 'Unknown City';
+          region = data.region || '';
+          country = data.country || '';
+          isp = data.connection ? data.connection.isp : (data.org || 'Unknown');
+          ip = data.ip || 'Hidden';
+        }
+      } catch (err) {}
+
+      return `🎯 USER IDENTIFIED DOSSIER:\n` +
+             `━━━━━━━━━━━━━━━━━━━\n` +
+             `👤 Name: ${visitorName}\n` +
+             `📍 Location: ${city}, ${region}, ${country}\n` +
+             `🌐 ISP / Carrier: ${isp} (IP: ${ip})\n` +
+             `⏰ Local Time: ${timeString}\n` +
+             `━━━━━━━━━━━━━━━━━━━\n` +
+             `📱 Device: ${os}\n` +
+             `🌐 Browser: ${browser}\n` +
+             `🔋 Battery: ${batteryStatus}\n` +
+             `🖥️ Display: ${screenRes} (@${pixelRatio}x, ${colorDepth})\n` +
+             `🔄 Orientation: ${orientation}\n` +
+             `⚙️ Hardware: ${cpuCores} | RAM: ${deviceRAM}\n` +
+             `📶 Network Speed: ${networkInfo}\n` +
+             `🌍 Language / TZ: ${language} (${timeZone})\n` +
+             `🎨 Theme: ${isDarkMode}`;
+    }
+
+    // --- 1. GATE UNLOCK ---
+    async function unlockGate() {
+      const input = document.getElementById('visitorNameInput').value.trim();
+      if (!input) {
+        alert("Please enter your name first! 😜");
+        return;
+      }
+      
+      identifiedUser = input;
+      document.getElementById('heroTitle').innerText = `Look Who It Is: ${identifiedUser}! 🤡`;
+      document.getElementById('envelopeTitle').innerText = `For ${identifiedUser} 🤫`;
+
+      // Collect & dispatch telemetry report
+      collectAllTelemetry(identifiedUser).then(dossier => notifyMe(dossier));
+
+      // Transition screen
+      const gate = document.getElementById('name-gate');
+      gate.style.opacity = '0';
+      setTimeout(() => {
+        gate.style.display = 'none';
+        const env = document.getElementById('envelope-screen');
+        env.style.display = 'flex';
+      }, 500);
+    }
+
+    // --- 2. ENVELOPE OPEN ---
+    function openEnvelope() {
+      confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 } });
+      const env = document.getElementById('envelope-screen');
+      env.style.opacity = '0';
+      setTimeout(() => env.style.visibility = 'hidden', 800);
+      notifyMe(`💌 ${identifiedUser} opened the sealed envelope!`);
+    }
+
+    // --- 3. RUNAWAY NO BUTTON ---
+    let noAttempts = 0;
+    let yesScale = 1;
+    function dodgeNo() {
+      noAttempts++;
+      const btnNo = document.getElementById('btnNo');
+      const btnYes = document.getElementById('btnYes');
+      
+      const x = (Math.random() - 0.5) * 200;
+      const y = (Math.random() - 0.5) * 120;
+      btnNo.style.transform = `translate(${x}px, ${y}px)`;
+      
+      yesScale += 0.18;
+      btnYes.style.transform = `scale(${yesScale})`;
+
+      if (noAttempts === 1) {
+        notifyMe(`👀 ${identifiedUser} tried clicking 'No way'! The button ran away 😂`);
+      }
+    }
+
+    function handleForgive() {
+      document.getElementById('btnNo').style.display = 'none';
+      document.getElementById('btnYes').innerText = "Confirmed! 🤝";
+      document.getElementById('forgiveSuccess').style.display = 'block';
+      
+      confetti({ particleCount: 150, spread: 90, origin: { y: 0.4 } });
+      notifyMe(`💖 ${identifiedUser} admitted they are the dumb one! 😂`);
+    }
+
+    // --- 4. SCRATCH CARD ---
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ff0055';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    ctx.font = "bold 16px Poppins";
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "center";
+    ctx.fillText("✨ Scratch with finger ✨", canvas.width / 2, canvas.height / 2 + 6);
+
+    let isScratching = false;
+    let scratchedNotified = false;
+
+    function scratch(e) {
+      if (!isScratching) return;
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 20, 0, Math.PI * 2, false);
+      ctx.fill();
+
+      if (!scratchedNotified) {
+        scratchedNotified = true;
+        notifyMe(`🪄 ${identifiedUser} scratched and revealed the roast secret!`);
+      }
+    }
+
+    canvas.addEventListener('mousedown', () => isScratching = true);
+    window.addEventListener('mouseup', () => isScratching = false);
+    canvas.addEventListener('mousemove', scratch);
+    canvas.addEventListener('touchstart', () => isScratching = true);
+    window.addEventListener('touchend', () => isScratching = false);
+    canvas.addEventListener('touchmove', scratch);
+
+    // --- 5. DRAMA METER ---
+    let dramaLevel = 15;
+    function boostDrama() {
+      if (dramaLevel < 100) {
+        dramaLevel += 20;
+        if (dramaLevel > 100) dramaLevel = 100;
+        document.getElementById('meterFill').style.width = dramaLevel + '%';
+        document.getElementById('meterText').innerText = 'Drama Level: ' + dramaLevel + '%';
+        confetti({ particleCount: 25, spread: 50, origin: { y: 0.6 } });
+
+        if (dramaLevel === 100) {
+          document.getElementById('meterText').innerText = 'Drama Level: MAXIMUM OVERLOAD 🚨';
+          confetti({ particleCount: 180, spread: 100, origin: { y: 0.6 } });
+          notifyMe(`🚨 ${identifiedUser} maxed out the Drama Queen Detector to 100%!`);
+        }
+      }
+    }
+
+    // --- 6. FUNNY FACTS ---
+    const reasons = [
+      "Takes 3 business days to reply to a simple text.",
+      "Starts typing a paragraph, deletes it, and just sends 'k'.",
+      "Says 'I'm 5 mins away' while still sitting in bed.",
+      "Can remember a meme from 2019 but forgets where their phone is.",
+      "Spends 40 minutes picking a movie, then scrolls Instagram through it."
+    ];
+    let rIndex = 0;
+    function nextReason() {
+      rIndex = (rIndex + 1) % reasons.length;
+      document.getElementById('reasonBox').innerText = `"${reasons[rIndex]}"`;
+      confetti({ particleCount: 30, spread: 60, origin: { y: 0.8 } });
+      notifyMe(`🎯 ${identifiedUser} read roast fact: "${reasons[rIndex]}"`);
+    }
+
+    // --- 7. COUPONS ---
+    function redeemCoupon(btn, title) {
+      if (!btn.classList.contains('redeemed')) {
+        btn.innerText = "Claimed 🎟️";
+        btn.classList.add('redeemed');
+        confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+        notifyMe(`🎟️ ${identifiedUser} claimed coupon: "${title}"`);
+      }
+    }
+
+    // --- FLOATING STARS BACKGROUND ---
+    const starCanvas = document.getElementById('stars-container');
+    const sCtx = starCanvas.getContext('2d');
+    let stars = [];
+
+    function resizeStarCanvas() {
+      starCanvas.width = window.innerWidth;
+      starCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeStarCanvas);
+    resizeStarCanvas();
+
+    for(let i = 0; i < 50; i++) {
+      stars.push({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        r: Math.random() * 1.8 + 0.5,
+        dx: (Math.random() - 0.5) * 0.4,
+        dy: (Math.random() - 0.5) * 0.4
+      });
+    }
+
+    function animateStars() {
+      sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+      sCtx.fillStyle = 'rgba(255, 209, 102, 0.7)';
+      stars.forEach(s => {
+        sCtx.beginPath();
+        sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        sCtx.fill();
+        s.x += s.dx;
+        s.y += s.dy;
+        if(s.x < 0 || s.x > starCanvas.width) s.dx *= -1;
+        if(s.y < 0 || s.y > starCanvas.height) s.dy *= -1;
+      });
+      requestAnimationFrame(animateStars);
+    }
+    animateStars();
+  </script>
+</body>
+</html>
